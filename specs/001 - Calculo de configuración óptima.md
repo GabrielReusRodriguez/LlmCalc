@@ -173,6 +173,9 @@ Cuando hosteamos una llm en local con llama.cpp sobre ubuntu, vemos que hay que 
 ```
 - Puedes usar librerias que tengan licencia de código libre.
 - La api key de huggingface.co para poder conectar estará en la variable de entorno HUGGING_API_KEY
+- Genera la documentación del proyecto en formato md en el fichero README.md 
+
+
 
 ## Criterios de aceptación
 - Ninguno por ahora
