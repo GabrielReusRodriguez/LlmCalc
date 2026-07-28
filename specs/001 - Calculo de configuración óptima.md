@@ -9,6 +9,7 @@ Cuando hosteamos una llm en local con llama.cpp sobre ubuntu, vemos que hay que 
 - Calcula el contexto mínimo para la configuración informada por el usuario y la información obtenida del modelo.
 - Calcula el número de capas óptimo a cargar en la gpu y la información obtenida del modelo.
 - Calcula la estimación de VRAM libre que quedaría dada la VRAM disponible informada por el usuario y la información obtenida del modelo.
+- Genera la documentación del proyecto en formato md en el fichero README.md 
 
 ### Qué NO incluye
 - NO debes descargar el modelo llm.
@@ -26,7 +27,7 @@ Cuando hosteamos una llm en local con llama.cpp sobre ubuntu, vemos que hay que 
     - --no-cache para forzar la búsqueda en internet SIN usar la caché. Opcional
     - --q-context para indicarle la quantización del contexto. Opcional
     - --q-model para indicarle la quantización del modelo. Opcional
-    - --margin-vram para indicarle el % de vram que debe dejar libre para permitir al contexto crecer. Opcional.
+    - --margin-vram para indicarle el % de vram que debe dejar libre para permitir al contexto crecer. Opcional, por defecto es un 5%.
 - Para el cálculo , deja siempre un margen  de VRAM libre.
 
 ## Requisitos Técnicos
@@ -35,12 +36,20 @@ Cuando hosteamos una llm en local con llama.cpp sobre ubuntu, vemos que hay que 
 - Se programará en Python 3.
 - Se ejecutará desde bash.
 - NO habrá interfaz gráfica.
+- Puedes usar librerias que tengan licencia de código libre.
+- Puedes usar la url: https://huggingface.co/api/models/<usuario>/<modelo> para obtener los metadatos del modelo.
+    - Este endpoint utiliza autenticación con Bearer  al que hay que pasar la api key de huggingface
+- La api key de huggingface.co para poder conectar estará en la variable de entorno HUGGING_API_KEY
+
+
+## Estructura de carpetas
 - Tendrá las siguientes carpetas:
     - /src para el código fuente
     - /.llmcalc-cache para guardar los ficheros de cache.
-- Puedes usar la url: https://huggingface.co/api/models/<usuario>/<modelo> para obtener los metadatos del modelo. 
-    - Este endpoint utiliza autenticación con Bearer  al que hay que pasar la api key de huggingface
-    - Ejemplo de json descargado:
+
+
+## Definicion de datos
+- El endpoint https://huggingface.co/api/models/<usuario>/<modelo>:  responde con el siguiente ejemplo de json:
 ```json
 {
     "_id": "65778ac662d3ac1817cc9201",
@@ -171,11 +180,6 @@ Cuando hosteamos una llm en local con llama.cpp sobre ubuntu, vemos que hay que 
     "usedStorage": 54971174272
 }
 ```
-- Puedes usar librerias que tengan licencia de código libre.
-- La api key de huggingface.co para poder conectar estará en la variable de entorno HUGGING_API_KEY
-- Genera la documentación del proyecto en formato md en el fichero README.md 
-
-
 
 ## Criterios de aceptación
-- Ninguno por ahora
+[✅] El programa descarga los datos del modelo y hace un cálculo dela configuración.

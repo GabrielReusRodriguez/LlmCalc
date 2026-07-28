@@ -238,8 +238,8 @@ def main() -> None:
     parser.add_argument(
         "--margin-vram",
         type=float,
-        default=15.0,
-        help="Porcentaje de VRAM a dejar libre (default: 15%%)"
+        default=5.0,
+        help="Porcentaje de VRAM a dejar libre (default: 5%%)"
     )
     
     parser.add_argument(
